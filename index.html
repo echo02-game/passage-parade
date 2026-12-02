@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>普通話趣味朗讀系列｜句子連篇</title>
+<style>
+:root{
+  --main:#2a9d8f; --main-dark:#1d786d; --bg:#fff9ef; --card:#ffffff;
+  --text:#3a3532; --gray:#8a8a8a; --accent:#ff9642; --accent-dark:#d97222;
+  --pink:#ff8585; --cream:#fff3d6; --mint:#e6f7f4;
+  --han:"Yuanti SC","YouYuan","幼圓","STYuanti","Hiragino Maru Gothic ProN","Arial Rounded MT Bold","PingFang HK","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  --py:Calibri,Carlito,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--text);font-family:var(--han);
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  font-size:clamp(20px,1.2vw + 16px,30px);line-height:1.6;
+  background-color:var(--bg);
+  background-image:radial-gradient(#f5dfc0 1.5px,transparent 1.5px),radial-gradient(#d8f0ec 1.5px,transparent 1.5px);
+  background-size:36px 36px;background-position:0 0,18px 18px;
+}
+header{text-align:center;padding:calc(env(safe-area-inset-top) + 18px) 16px 10px}
+header .t1{display:block;font-size:clamp(16px,1vw + 12px,24px);color:#8ec4bc;letter-spacing:.12em}
+header .t2{
+  display:inline-block;margin-top:2px;
+  font-size:clamp(32px,3vw + 18px,56px);color:var(--main-dark);font-weight:bold;
+  letter-spacing:.16em;line-height:1.25;
+  text-shadow:0 3px 0 #d5efe9;
+}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:10px 16px 24px}
+.card{
+  background:var(--card);border-radius:28px;border:3px solid #f5e6cc;
+  box-shadow:0 8px 24px rgba(180,140,80,.12);
+  padding:clamp(18px,3vw,34px);
+}
+.intro{text-align:center;padding:clamp(28px,5vw,52px) clamp(18px,3vw,34px)}
+.intro .mascot{font-size:clamp(48px,6vw,72px);line-height:1.1;margin-bottom:8px;display:inline-block;animation:float 2.8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.intro p{margin:.5em 0 1.3em}
+button{
+  font-family:inherit;font-size:.96em;border:none;border-radius:999px;padding:.5em 1.35em;
+  background:var(--main);color:#fff;cursor:pointer;min-height:48px;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;box-shadow:0 4px 0 var(--main-dark);
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--main-dark)}
+button.alt{background:var(--accent);box-shadow:0 4px 0 var(--accent-dark)}
+button.alt:active{box-shadow:0 1px 0 var(--accent-dark)}
+button.ghost{background:var(--mint);color:var(--main-dark);box-shadow:0 4px 0 #b8e0d8}
+button.ghost:active{box-shadow:0 1px 0 #b8e0d8}
+button.on{background:var(--main-dark);color:#fff;box-shadow:0 4px 0 #13544c}
+.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.badge{background:var(--cream);color:#9c6515;font-size:.72em;padding:.25em .9em;border-radius:999px;border:2px solid #f7dc9c}
+.passage{
+  font-size:1.15em;line-height:1.65;padding:14px 16px;text-align:justify;word-break:break-all;
+  background:#fffdf8;border-radius:20px;border:2px dashed #edd9b4;
+}
+.passage ruby{ruby-align:center;ruby-position:over;margin:0 .02em}
+.passage rt{font-family:var(--py);font-weight:400;font-size:.5em;color:var(--main);display:none;letter-spacing:0}
+.passage.show-py rt{display:ruby-text}
+.passage.show-py{line-height:2.35}
+.passage .kw{background:linear-gradient(transparent 60%,#ffe59e 60%);border-radius:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 10px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:.82em;margin:6px 0}
+.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctrl input[type=range]{width:min(220px,52vw);height:32px;accent-color:var(--main)}
+.ctrl select{
+  font-family:inherit;font-size:.9em;padding:.25em .7em;border-radius:12px;
+  border:2px solid #cfe7e2;background:#f7fcfb;color:var(--text);max-width:240px;min-height:40px;
+}
+.note{font-size:.7em;color:var(--gray);margin:4px 0}
+hr{border:0;border-top:2px dashed #ebd9ba;margin:22px 0}
+h2{font-size:1em;margin:0 0 8px;color:var(--main-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{
+  background:var(--cream);color:var(--text);box-shadow:0 3px 0 #ebd08c;
+  border:2px solid #f7dc9c;padding:.22em .95em;min-height:44px;font-size:.9em;
+}
+.chip.sel{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 0 var(--accent-dark)}
+.drill{
+  margin-top:14px;background:linear-gradient(135deg,#eefaf7,#fff8ea);
+  border:2px solid #cbe9e2;border-radius:22px;padding:16px;text-align:center;
+}
+.drill .w{font-size:clamp(36px,5vw + 14px,70px);color:var(--main-dark);line-height:1.2;letter-spacing:.08em}
+.drill .p{font-family:var(--py);font-size:clamp(22px,2vw + 12px,36px);color:var(--main);min-height:1.4em;margin-top:4px}
+.drill .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+.opt{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  width:100%;text-align:left;margin:10px 0;background:#fff;color:var(--text);
+  border:3px solid #cbe6e0;box-shadow:0 3px 0 #d9eeea;border-radius:18px;
+  padding:.6em 1em;min-height:56px;
+}
+.opt .tag{font-size:.75em;white-space:nowrap;padding:.15em .65em;border-radius:999px;display:none}
+.opt.right{background:#e2f8e9;border-color:#42b866;box-shadow:0 3px 0 #a3dfb5;color:#1d6b35}
+.opt.right .tag{display:inline-block;background:#42b866;color:#fff}
+.opt.wiggle{background:#fff5db;border-color:#f2b84b;animation:wiggle .45s ease}
+.opt.tried{
+  background:#f6f4ef;border:2px dashed #d6cfc2;box-shadow:none;
+  color:#9a9389;opacity:.72;cursor:default;
+}
+.opt.tried .tag{display:inline-block;background:#e8e2d5;color:#7a7267}
+@keyframes wiggle{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  45%{transform:translateX(7px)}
+  70%{transform:translateX(-4px)}
+  85%{transform:translateX(4px)}
+}
+.msg{margin-top:12px;font-size:1em;font-weight:bold;min-height:1.6em}
+.msg.ok{color:#289448;animation:pop .5s}
+.msg.no{color:#c97a16}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.spark{
+  position:fixed;pointer-events:none;font-size:28px;z-index:99;
+  animation:rise 1.1s ease-out forwards;
+}
+@keyframes rise{
+  0%{transform:translateY(0) scale(.7);opacity:1}
+  100%{transform:translateY(-110px) scale(1.25);opacity:0}
+}
+footer{
+  padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);text-align:right;color:var(--gray);
+  font-size:clamp(11px,.5vw + 9px,14px);line-height:1.5;
+}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <span class="t1">普通話趣味朗讀系列</span>
+  <span class="t2">句子連篇</span>
+</header>
+
+<main>
+  <section id="intro" class="card intro">
+    <div class="mascot" aria-hidden="true">🎙️✨</div>
+    <p>請朗讀隨機出現的句子，並按要求朗讀重點詞語。快來試試看！</p>
+    <button id="startBtn" class="alt" type="button">🚀 開始</button>
+  </section>
+
+  <section id="game" class="card hidden">
+    <div class="topbar">
+      <span class="badge">📖 大聲朗讀，黃色標記為重點詞語</span>
+      <button id="nextBtn" class="alt" type="button">🎲 換一段</button>
+    </div>
+    <div id="passage" class="passage"></div>
+
+    <div class="actions">
+      <button id="pyBtn" class="ghost" type="button">💡 拼音提示</button>
+      <button id="ttsBtn" type="button">🔊 AI朗讀示範</button>
+    </div>
+    <div class="controls">
+      <div class="ctrl">
+        <label for="rate">語速：</label>
+        <input id="rate" type="range" min="0.5" max="1.3" step="0.1" value="0.9">
+        <span id="rateVal">0.9×</span>
+      </div>
+      <div id="voiceWrap" class="ctrl hidden">
+        <label for="voiceSel">聲音：</label>
+        <select id="voiceSel"></select>
+      </div>
+    </div>
+    <p id="ttsNote" class="note"></p>
+
+    <hr>
+    <h2>🌟 重點詞語練習</h2>
+    <p class="note">點選詞語，單獨聽示範、看拼音，再大聲跟讀。</p>
+    <div id="chips" class="chips"></div>
+    <div id="drill" class="drill hidden">
+      <div id="dw" class="w"></div>
+      <div id="dp" class="p"></div>
+      <div class="btns">
+        <button id="dListen" type="button">🔊 聽示範</button>
+        <button id="dSlow" class="ghost" type="button">🐢 慢速聽</button>
+        <button id="dNext" class="alt" type="button">➡️ 下一個詞</button>
+      </div>
+    </div>
+
+    <hr>
+    <div class="quiz">
+      <h2>🎯 挑戰題：此段文字來自？</h2>
+      <div id="options"></div>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>本網頁拼音均由AI生成，標準注音請參考《普通話水平測試實施綱要（2021年版）》。</p>
+  <p>錄音僅供參考。網頁僅供内部使用。普通話培訓測試中心版權所有。</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<script>
+const WORKS = {
+ 4:{title:"聰明在於學習，天才在於積累",paras:[
+  {t:"有的人在工作、學習中缺乏耐性和韌性，他們一旦碰了釘子，走了彎路，就開始懷疑自己是否有研究才能。其實，我可以告訴大家，許多有名的科學家和作家，都是經過很多次失敗，走過很多彎路纔成功的。",
+   w:["耐性 nài xìng","韌性 rèn xìng","一旦 yī dàn","懷疑 huái yí","研究 yán jiū","其實 qí shí","科學 kē xué"]},
+  {t:"要知道，一個科學家在攻克科學堡壘的長征中，失敗的次數和經驗，遠比成功的經驗要豐富、深刻得多。失敗雖然不是什麼令人快樂的事情，但也決不應該因此氣餒。",
+   w:["攻克 gōng kè","堡壘 bǎo lěi","經驗 jīng yàn","氣餒 qì něi"]},
+  {t:"根據我自己的體會，所謂天才，就是堅持不斷的努力。有些人也許覺得我在數學方面有什麼天分，其實從我身上是找不到這種天分的。",
+   w:["根據 gēn jù","體會 tǐ huì","堅持 jiān chí","天分 tiān fèn","其實 qí shí"]}]},
+ 8:{title:"鼎湖山聽泉",paras:[
+  {t:"過了寒翠橋，就聽到淙淙的泉聲。進山一看，草叢石縫，到處都湧流着清亮的泉水。草豐林茂，一路上泉水時隱時現，泉聲不絕於耳。",
+   w:["寒翠橋 hán cuì qiáo","淙淙的 cóng cóng de","湧流着 yǒng liú zhe","草豐林茂 cǎo fēng lín mào"]},
+  {t:"入夜，山中萬籟俱寂，衹有泉聲一直傳送到枕邊。一路上聽到的各種泉聲，這時候躺在床上，可以用心細細地聆聽、辨識、品味。",
+   w:["萬籟俱寂 wàn lài jù jì","枕邊 zhěn biān","辨識 biàn shí"]}]},
+ 11:{title:"觀潮",paras:[
+  {t:"那條白線很快地向我們移來，逐漸拉長，變粗，橫貫江面。再近些，衹見白浪翻滾，形成一堵兩丈多高的水墻。浪潮越來越近，猶如千萬匹白色戰馬齊頭並進，浩浩蕩蕩地飛奔而來；那聲音如同山崩地裂，好像大地都被震得顫動起來。",
+   w:["橫貫江面 héng guàn jiāng miàn","一堵 yī dǔ","猶如 yóu rú","浩浩蕩蕩 hào hào dàng dàng","顫動 chàn dòng"]}]},
+ 13:{title:"海濱仲夏夜",paras:[
+  {t:"夕陽落山不久，西方的天空，還燃燒着一片橘紅色的晚霞。大海，也被這霞光染成了紅色，而且比天空的景色更要壯觀。",
+   w:["夕陽 xī yáng","燃燒 rán shāo","橘紅色 jú hóng sè","晚霞 wǎn xiá","染成 rǎn chéng","壯觀 zhuàng guān"]}]},
+ 18:{title:"晉祠",paras:[
+  {t:"晉祠之美，在山，在樹，在水。這裏的山，巍巍的，有如一道屏障；長長的，又如伸開的兩臂，將晉祠擁在懷中。",
+   w:["晉祠 jìn cí","巍巍 wēi wēi","屏障 píng zhàng","擁 yōng"]}]},
+ 32:{title:"泰山極頂",paras:[
+  {t:"泰山極頂看日出，歷來被描繪成十分壯觀的奇景。有人說：登泰山而看不到日出，就像一齣大戲沒有戲眼，味兒終究有點寡淡。",
+   w:["泰山極頂 tài shān jí dǐng","描繪 miáo huì","壯觀 zhuàng guān","奇景 qí jǐng","一齣 yī chū","味兒 wèir","終究 zhōng jiū","有點 yǒu diǎnr","寡淡 guǎ dàn"]}]},
+ 38:{title:"夜間飛行的秘密",paras:[
+  {t:"兩百多年前，科學家做了一次實驗。他們在一間屋子裏橫七豎八地拉了許多繩子，繩子上繫着許多鈴鐺，然後把蝙蝠的眼睛蒙上，讓它在屋子裏飛。",
+   w:["科學家 kē xué jiā","屋子 wū zi","橫七豎八 héng qī shù bā","許多 xǔ duō","繫着 jì zhe","鈴鐺 líng dang","蝙蝠 biān fú","眼睛 yǎn jing"]}]},
+ 39:{title:"一幅名揚中外的畫",paras:[
+  {t:"北宋時候，有位畫家叫張擇端。他畫了一幅名揚中外的畫《清明上河圖》。這幅畫長五百二十八厘米，高二十四點八厘米，畫的是北宋都城汴梁熱鬧的場面。",
+   w:["張擇端 zhāng zé duān","名揚中外 míng yáng zhōng wài","都城 dū chéng","汴梁 biàn liáng","熱鬧 rè nao","場面 chǎng miàn"]}]},
+ 9:{title:"讀書人是幸福人",paras:[
+  {t:"我常想讀書人是世間幸福人，因為他除了擁有現實的世界之外，還擁有另一個更為浩瀚也更為豐富的世界。",
+   w:["世間 shì jiān","幸福 xìng fú","擁有 yōng yǒu","浩瀚 hào hàn","豐富 fēng fù"]}]},
+ 16:{title:"記憶像鐵軌一樣長",paras:[
+  {t:"火車是故鄉，火車也是遠方。速度的提升，鐵路的延伸，讓人們通過火車實現了向遠方自由流動的夢想。",
+   w:["火車 huǒ chē","故鄉 gù xiāng","提升 tí shēng","延伸 yán shēn"]}]}
+};
+const CHEER=["太棒了！答對啦！🎉","讀得準，認得也準！👏","好厲害！給您點個讚！👍","完全正確！繼續保持！🌟","恭喜您！慧眼識文章！🎊"];
+const TRY=["💭 差一點點喔，再試試其他選項吧！","🌼 沒關係，再想一想，您一定可以！","✨ 很接近了，換一個看看！"];
+
+const $=id=>document.getElementById(id);
+const HAN=/[\u3400-\u9fff]/;
+const items=[];
+for(const [n,w] of Object.entries(WORKS)) w.paras.forEach((p,i)=>items.push({n:+n,i,...p,words:p.w.map(s=>{const k=s.indexOf(" ");return{h:s.slice(0,k),p:s.slice(k+1)}})}));
+let cur=null,last=-1,speaking=false,token=0,audioEl=null,drillIdx=0,voices=[],voice=null;
+
+function label(n){return `作品${n}號《${WORKS[n].title}》`}
+
+function render(p){
+  const box=$("passage");box.textContent="";
+  const text=p.t,chars=[...text];
+  let py;
+  try{py=pinyinPro.pinyin(text,{type:"array",toneType:"symbol",nonZh:"consecutive"})}catch(e){py=null}
+  if(!py||py.length!==chars.length){
+    try{py=chars.map(c=>HAN.test(c)?pinyinPro.pinyin(c,{toneType:"symbol"}):"")}catch(e){py=chars.map(()=> "")}
+  }
+  const kw=new Array(chars.length).fill(false);
+  p.words.forEach(w=>{
+    const pos=text.indexOf(w.h);if(pos<0)return;
+    const syl=w.p.split(/\s+/),len=[...w.h].length;
+    for(let k=0;k<len;k++){py[pos+k]=syl[k]||"";kw[pos+k]=true}
+  });
+  chars.forEach((c,k)=>{
+    if(HAN.test(c)){
+      const r=document.createElement("ruby");
+      r.appendChild(document.createTextNode(c));
+      const rt=document.createElement("rt");rt.textContent=py[k]||"";r.appendChild(rt);
+      if(kw[k])r.className="kw";
+      box.appendChild(r);
+    }else box.appendChild(document.createTextNode(c));
+  });
+}
+
+function resetBtn(){$("ttsBtn").textContent="🔊 AI朗讀示範";$("ttsBtn").classList.remove("on")}
+function stopAll(){
+  token++;speaking=false;
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  if(audioEl){audioEl.pause();audioEl=null}
+  resetBtn();
+}
+
+function celebrate(el){
+  const rect=el.getBoundingClientRect();
+  const icons=["🎉","✨","🌟","👏","🎊"];
+  for(let i=0;i<10;i++){
+    const s=document.createElement("span");
+    s.className="spark";s.textContent=icons[i%icons.length];
+    s.style.left=(rect.left+Math.random()*rect.width)+"px";
+    s.style.top=(rect.top+Math.random()*20)+"px";
+    s.style.animationDelay=(Math.random()*.25)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1400);
+  }
+}
+
+function buildChips(){
+  const box=$("chips");box.textContent="";
+  cur.words.forEach((w,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=w.h;
+    b.onclick=()=>showDrill(i);box.appendChild(b);
+  });
+  $("drill").classList.add("hidden");
+}
+function showDrill(i){
+  drillIdx=i;const w=cur.words[i];
+  $("dw").textContent=w.h;$("dp").textContent=w.p;
+  $("drill").classList.remove("hidden");
+  [...$("chips").children].forEach((c,k)=>c.classList.toggle("sel",k===i));
+  speakText(w.h,1);
+}
+
+function load(){
+  stopAll();
+  let k;do{k=Math.floor(Math.random()*items.length)}while(items.length>1&&k===last);
+  last=k;cur=items[k];
+  render(cur);buildChips();
+  $("passage").classList.remove("show-py");$("pyBtn").classList.remove("on");$("pyBtn").textContent="💡 拼音提示";
+  $("msg").textContent="";$("msg").className="msg";$("ttsNote").textContent="";
+  const others=Object.keys(WORKS).map(Number).filter(n=>n!==cur.n).sort(()=>Math.random()-.5).slice(0,2);
+  const opts=[cur.n,...others].sort(()=>Math.random()-.5);
+  const box=$("options");box.textContent="";
+  opts.forEach(n=>{
+    const b=document.createElement("button");b.type="button";b.className="opt";
+    const span=document.createElement("span");span.textContent=label(n);
+    const tag=document.createElement("span");tag.className="tag";
+    b.append(span,tag);
+    b.onclick=()=>{
+      if(b.disabled)return;
+      if(n===cur.n){
+        b.classList.add("right");tag.textContent="答對啦 ✓";
+        $("msg").className="msg ok";$("msg").textContent=CHEER[Math.floor(Math.random()*CHEER.length)];
+        box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        celebrate(b);
+      }else{
+        b.disabled=true;b.classList.add("wiggle");
+        $("msg").className="msg no";$("msg").textContent=TRY[Math.floor(Math.random()*TRY.length)];
+        setTimeout(()=>{
+          b.classList.remove("wiggle");b.classList.add("tried");tag.textContent="再想想";
+        },460);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ===== 優先挑選自然人聲 ===== */
+function scoreVoice(v){
+  const name=(v.name||"").toLowerCase(),lang=(v.lang||"").toLowerCase();
+  if(/yue|canton|zh[-_]hk/.test(lang)||/canton|sinji|廣東|粤/.test(name))return -1;
+  if(!/zh|cmn|chinese|中文|普通话|普通話/.test(lang+" "+name))return -1;
+  let s=0;
+  if(/zh[-_]cn|cmn/.test(lang))s+=50;
+  else if(/zh[-_]tw/.test(lang))s+=15;
+  if(/natural|neural|xiaoxiao|yunxi|xiaoyi|yunjian|曉曉|晓晓|云希/.test(name))s+=100;
+  if(/enhanced|premium|siri|tingting|ting-ting|meijia|yu-shu|li-mu/.test(name))s+=75;
+  if(/google/.test(name))s+=60;
+  if(!v.localService)s+=20;
+  return s;
+}
+function pickVoice(){
+  if(!("speechSynthesis" in window))return;
+  const all=speechSynthesis.getVoices();
+  voices=all.map(v=>({v,s:scoreVoice(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s).map(x=>x.v);
+  if(!voices.length){voice=null;return}
+  if(!voice||!voices.includes(voice))voice=voices[0];
+  const sel=$("voiceSel"),wrap=$("voiceWrap");
+  if(voices.length>1){
+    const curName=voice.name;sel.textContent="";
+    voices.slice(0,8).forEach((v,i)=>{
+      const o=document.createElement("option");o.value=i;
+      o.textContent=v.name.replace(/Microsoft |Google |Online \(Natural\) - Chinese \(Mainland\)/gi,"").trim()||v.name;
+      if(v.name===curName)o.selected=true;
+      sel.appendChild(o);
+    });
+    wrap.classList.remove("hidden");
+  }
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+
+function speakText(text,rateMul){
+  if(!("speechSynthesis" in window)){$("ttsNote").textContent="此瀏覽器不支援語音朗讀，請改用 Edge、Safari 或 Chrome。";return}
+  pickVoice();
+  const my=++token;
+  const parts=text.match(/[^。！？；，、]+[。！？；，、]?/g)||[text];
+  let idx=0;
+  const isMain=(text===cur.t&&rateMul===undefined);
+  if(isMain){speaking=true;$("ttsBtn").textContent="⏹️ 停止朗讀";$("ttsBtn").classList.add("on")}
+  else{speaking=false;resetBtn()}
+  const next=()=>{
+    if(my!==token)return;
+    if(idx>=parts.length){if(isMain){speaking=false;resetBtn()}return}
+    const seg=parts[idx++];
+    const u=new SpeechSynthesisUtterance(seg);
+    u.lang=(voice&&voice.lang)||"zh-CN";if(voice)u.voice=voice;
+    u.rate=Math.max(.35,Math.min(1.8,parseFloat($("rate").value)*(rateMul||1)));
+    u.pitch=1.02;
+    const pause=/[。！？]/.test(seg)?260:/[；，、]/.test(seg)?110:0;
+    u.onend=()=>{if(my===token)setTimeout(next,pause)};
+    u.onerror=()=>{if(my===token&&isMain){speaking=false;resetBtn()}};
+    speechSynthesis.speak(u);
+  };
+  speechSynthesis.cancel();
+  setTimeout(next,60);
+}
+function playMain(){
+  if(speaking){stopAll();return}
+  if(cur.audio){
+    audioEl=new Audio(cur.audio);audioEl.playbackRate=parseFloat($("rate").value);
+    audioEl.onended=()=>stopAll();
+    audioEl.play().then(()=>{speaking=true;$("ttsBtn").textContent="⏹️ 停止朗讀";$("ttsBtn").classList.add("on")}).catch(()=>{$("ttsNote").textContent="錄音無法播放，請檢查檔案路徑。"});
+    return;
+  }
+  if(!voice)$("ttsNote").textContent="提示：如聽不到聲音，請確認手機未開靜音，並已安裝中文語音。";
+  speakText(cur.t);
+}
+
+$("startBtn").onclick=()=>{$("intro").classList.add("hidden");$("game").classList.remove("hidden");load()};
+$("nextBtn").onclick=load;
+$("pyBtn").onclick=()=>{const on=$("passage").classList.toggle("show-py");$("pyBtn").classList.toggle("on",on);$("pyBtn").textContent=on?"🙈 隱藏拼音":"💡 拼音提示"};
+$("ttsBtn").onclick=playMain;
+$("rate").oninput=e=>{
+  $("rateVal").textContent=parseFloat(e.target.value).toFixed(1)+"×";
+  if(audioEl)audioEl.playbackRate=parseFloat(e.target.value);
+};
+$("voiceSel").onchange=e=>{voice=voices[+e.target.value]||voices[0]};
+$("dListen").onclick=()=>{stopAll();speakText(cur.words[drillIdx].h,1)};
+$("dSlow").onclick=()=>{stopAll();speakText(cur.words[drillIdx].h,.65)};
+$("dNext").onclick=()=>showDrill((drillIdx+1)%cur.words.length);
+</script>
+</body>
+</html>
